@@ -19,6 +19,12 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Measure baseline coverage
+        run: |
+          sed '/const { validateHtml }/,$d' tests/emoji.test.js > tests/baseline.test.js
+          node --require ./src/html-validator.js --experimental-test-coverage --test tests/baseline.test.js
+          rm tests/baseline.test.js
+
       - name: Run automated tests
         run: npm run test:coverage
 
