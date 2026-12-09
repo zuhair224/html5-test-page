@@ -1,3 +1,4 @@
+
 name: HTML Automated Tests
 
 on:
@@ -20,3 +21,14 @@ jobs:
 
       - name: Run automated tests
         run: npm run test:coverage
+
+      - name: Install cloc
+        run: sudo apt-get update && sudo apt-get install -y cloc
+
+      - name: Measure original project size
+        run: |
+          git clone https://github.com/cbracco/html5-test-page.git /tmp/original-project
+          cd /tmp/original-project
+          git checkout 48722b5
+          git rev-parse HEAD
+          cloc --vcs=git
