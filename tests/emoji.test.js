@@ -64,3 +64,42 @@ test('HTML document contains accessible image descriptions', () => {
   assert.match(html, /<img[^>]*\balt=["'][^"']+["']/i);
 });
 
+
+const { validateHtml } = require('../src/html-validator');
+
+test('HTML validator accepts valid HTML using a stub', () => {
+  const stubReadFile = () =>
+    '<meta charset="utf-8"><title>Test</title><body></body>';
+
+  const result = validateHtml('example.html', stubReadFile);
+
+  assert.deepEqual(result, {
+    hasCharset: true,
+    hasTitle: true,
+    hasBody: true
+  });
+});
+
+test('HTML validator detects missing elements using a stub', () => {
+  const stubReadFile = () => '<html></html>';
+
+  const result = validateHtml('example.html', stubReadFile);
+
+  assert.deepEqual(result, {
+    hasCharset: false,
+    hasTitle: false,
+    hasBody: false
+  });
+});
+
+test('HTML validator checks the actual project file', () => {
+  const result = validateHtml(
+    path.join(__dirname, '..', 'index.html')
+  );
+
+  assert.deepEqual(result, {
+    hasCharset: true,
+    hasTitle: true,
+    hasBody: true
+  });
+});
